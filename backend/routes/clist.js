@@ -61,9 +61,18 @@ router.get('/contests',
     try {
       logger.info(`Fetching contests from Clist API: ${startDate} to ${endDate}`);
       // Use only supported Clist filters and do platform matching on our side.
-      const url = `https://clist.by/api/v4/contest/?username=${CLIST_USERNAME}&api_key=${CLIST_API_KEY}&start__gte=${startDate}&start__lte=${endDate}&order_by=start&limit=1000`;
-      logger.info(`Clist API URL: ${url.replace(CLIST_API_KEY, 'REDACTED')}`);
-      const response = await axios.get(url, { timeout: 15000 });
+      const response = await axios.get('https://clist.by/api/v4/contest/', {
+        params: {
+          start__gte: startDate,
+          start__lte: endDate,
+          order_by: 'start',
+          limit: 1000
+        },
+        headers: {
+          Authorization: `ApiKey ${CLIST_USERNAME}:${CLIST_API_KEY}`
+        },
+        timeout: 15000
+      });
       
       // Log sample dates from response
       let contests = response.data.objects || [];
