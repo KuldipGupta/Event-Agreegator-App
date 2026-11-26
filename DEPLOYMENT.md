@@ -43,12 +43,13 @@ SMS_API_KEY=<optional-provider-key>
 SMS_API_URL=https://www.fast2sms.com/dev/bulkV2
 SMS_ROUTE=q
 SMS_SENDER_ID=FSTSMS
+REDIS_URL=<optional-redis-url>
 REDIS_HOST=<optional-redis-host>
 REDIS_PORT=6379
 REDIS_PASSWORD=<optional-redis-password>
 ```
 
-`EMAIL_*`, `SMS_*`, and `REDIS_*` are optional for core startup. Redis falls back to in-memory caching when unavailable, and email/SMS reminders are skipped when their credentials are absent.
+`EMAIL_*`, `SMS_*`, and `REDIS_*` are optional for core startup. Configure Redis with either `REDIS_URL` or `REDIS_HOST`/`REDIS_PORT`/`REDIS_PASSWORD`. If Redis is not configured or is unavailable, the app uses in-memory caching without repeatedly logging connection errors. Email/SMS reminders are skipped when their credentials are absent.
 
 ## MongoDB Atlas checklist
 
